@@ -1,0 +1,39 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/ubuntu
+{
+	"name": "Azure OpenAI Sample Source",
+	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+	"image": "mcr.microsoft.com/devcontainers/base:debian",
+	"runArgs": ["--platform=linux/amd64"],
+	"features": {
+        "ghcr.io/nikiforovall/devcontainer-features/dotnet-csharpier:1": {},
+		"ghcr.io/devcontainers/features/common-utils:2": {},
+		"ghcr.io/devcontainers/features/powershell:1": {}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-dotnettools.csharp",
+                "ms-dotnettools.vscodeintellicode-csharp",
+				"ms-dotnettools.csdevkit"
+			],
+			"settings": {
+				"dev.containers.dokerCredentialHelper": false
+			}
+		}
+	},
+	"remoteUser": "vscode",
+	// Features to add to the dev container. More info: https://containers.dev/features.
+	// "features": {},
+
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	// "forwardPorts": [],
+
+	// Use 'postCreateCommand' to run commands after the container is created.
+	"onCreateCommand": "sudo sh -c \"echo 'nameserver 2620:fe::fe' >> /etc/resolv.conf;echo 'nameserver 9.9.9.9' >> /etc/resolv.conf;apt update -y;apt -qq upgrade -y;curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash\""
+	//"postCreateCommand": "python3 -m venv .venv;./.venv/bin/python3 -m pip install --upgrade pip;./.venv/bin/python3 -m pip install -r ./requirements.txt",
+	//"postCreateCommand": "python -m venv .venv",
+	//"postStartCommand": ". ./.venv/bin/activate;python -m ensurepip --upgrade;pip install debugpy;pip install -r requirements.txt;pip install -r requirements_mlflow.txt"
+	// Configure tool-specific properties.
+	// "customizations": {},
+}
